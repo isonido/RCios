@@ -21,6 +21,7 @@ static NSString* Year = @"year";
 static NSString* Dvor = @"dvor";
 static NSString* Still = @"still";
 static NSString* Serial = @"serial";
+static NSString* Shop = @"shop";
 
 @implementation CRLeftViewController
 
@@ -42,7 +43,7 @@ static NSString* Serial = @"serial";
 - (void)viewWillAppear:(BOOL)animated
 {
     [super viewWillAppear:animated];
-   
+    
     NSUserDefaults* userDefaults = [NSUserDefaults standardUserDefaults];
     [nominalPickerView selectRow:[userDefaults integerForKey:Nominal] inComponent:1 animated:NO];
     [nominalPickerView selectRow:[userDefaults integerForKey:Year] inComponent:0 animated:NO];
@@ -215,7 +216,8 @@ static NSString* Serial = @"serial";
                             @"25 рублей",@"50 рублей",@"100 рублей",@"150 рублей",@"200 рублей",@"500 рублей",
                             @"1000 рублей",@"10 000 рублей",@"25 000 рублей",@"50 000 рублей", nil];
         
-        self.dataYear = [NSArray arrayWithObjects:@"Все",@"2025",@"2024",@"2023",@"2022",@"2021",@"2020",@"2019",@"2018",@"2017",@"2016",@"2015",
+        self.dataYear = [NSArray arrayWithObjects:@"Все",@"2026",@"2025",@"2024",@"2023",
+                         @"2022",@"2021",@"2020",@"2019",@"2018",@"2017",@"2016",@"2015",
                          @"2014",@"2013",@"2012",@"2011",@"2010",@"2009",@"2008",@"2007",
                          @"2006",@"2005",@"2004",@"2003",@"2002",@"2001",@"2000",@"1999",
                          @"1998",@"1997",@"1996",@"1995",@"1994",@"1993",@"1992",@"1976", nil];
@@ -606,7 +608,7 @@ static NSString* Serial = @"serial";
     }
     if (_rowSerial == 54) {
         self.dataNominal = [NSArray arrayWithObjects:@"1 рубль", nil];
-        self.dataYear = [NSArray arrayWithObjects:@"Все",@"2024",@"2021",@"2019",@"2017",@"2015",@"2011",@"2010",@"2009",@"2007",@"2006",@"2005", nil];
+        self.dataYear = [NSArray arrayWithObjects:@"Все",@"2026",@"2024",@"2021",@"2019",@"2017",@"2015",@"2011",@"2010",@"2009",@"2007",@"2006",@"2005", nil];
         _stillSegmentControl.selectedSegmentIndex = 0;
         _stillSegmentControl.enabled = NO;
         [userDefaults setInteger:0 forKey:Still];
@@ -614,7 +616,7 @@ static NSString* Serial = @"serial";
     }
     if (_rowSerial == 55) {
         self.dataNominal = [NSArray arrayWithObjects:@"Все",@"1 рубль",@"2 рубля", nil];
-        self.dataYear = [NSArray arrayWithObjects:@"Все",@"2025",@"2024",@"2023",@"2022",@"2021",@"2020",@"2019",@"2018",@"2017",@"2016",@"2015",@"2014",@"2013",@"2012",@"2011",@"2010",@"2009",
+        self.dataYear = [NSArray arrayWithObjects:@"Все",@"2026",@"2025",@"2024",@"2023",@"2022",@"2021",@"2020",@"2019",@"2018",@"2017",@"2016",@"2015",@"2014",@"2013",@"2012",@"2011",@"2010",@"2009",
                          @"2008",@"2007",@"2006",@"2005",@"2004",@"2003",@"2002",@"2001",@"2000",@"1999",@"1998",
                          @"1997",@"1996",@"1995",@"1994",@"1993", nil];
         _stillSegmentControl.enabled = YES;
@@ -634,7 +636,7 @@ static NSString* Serial = @"serial";
     }
     if (_rowSerial == 58) {
         self.dataNominal = [NSArray arrayWithObjects:@"2 рубля", nil];
-        self.dataYear = [NSArray arrayWithObjects:@"Все",@"2025",@"2022", nil];
+        self.dataYear = [NSArray arrayWithObjects:@"Все",@"2026",@"2025",@"2022", nil];
         _stillSegmentControl.selectedSegmentIndex = 0;
         _stillSegmentControl.enabled = NO;
         [userDefaults setInteger:0 forKey:Still];
@@ -642,7 +644,7 @@ static NSString* Serial = @"serial";
     }
     if (_rowSerial == 59) {
         self.dataNominal = [NSArray arrayWithObjects:@"Все",@"3 рубля",@"50 рублей",@"100 рублей", nil];
-        self.dataYear = [NSArray arrayWithObjects:@"Все",@"2025",@"2024",@"2023",@"2022",@"2021", nil];
+        self.dataYear = [NSArray arrayWithObjects:@"Все",@"2026",@"2025",@"2024",@"2023",@"2022",@"2021", nil];
         _stillSegmentControl.selectedSegmentIndex = 0;
         _stillSegmentControl.enabled = NO;
         [userDefaults setInteger:0 forKey:Still];
@@ -666,7 +668,7 @@ static NSString* Serial = @"serial";
     }
     if (_rowSerial == 62) {
         self.dataNominal = [NSArray arrayWithObjects:@"10 рублей", nil];
-        self.dataYear = [NSArray arrayWithObjects:@"Все",@"2025",@"2024",@"2023",@"2022",@"2021", nil];
+        self.dataYear = [NSArray arrayWithObjects:@"Все",@"2026",@"2025",@"2024",@"2023",@"2022",@"2021", nil];
         _stillSegmentControl.selectedSegmentIndex = 0;
         _stillSegmentControl.enabled = NO;
         [userDefaults setInteger:0 forKey:Still];
@@ -739,7 +741,7 @@ static NSString* Serial = @"serial";
     }
     if (_rowSerial == 71) {
         self.dataNominal = [NSArray arrayWithObjects:@"Все",@"3 рубля",@"10 рублей",@"25 рублей",@"50 рублей",@"100 рублей",@"200 рублей", nil];
-        self.dataYear = [NSArray arrayWithObjects:@"Все",@"2025",@"2024",@"2023",@"2022",@"2021",@"2020",@"2019",@"2018",@"2017",@"2016",@"2015",@"2014",@"2013",@"2010",@"2009",@"2008",@"2007",@"2006",@"1995",@"1976", nil];
+        self.dataYear = [NSArray arrayWithObjects:@"Все",@"2026",@"2025",@"2024",@"2023",@"2022",@"2021",@"2020",@"2019",@"2018",@"2017",@"2016",@"2015",@"2014",@"2013",@"2010",@"2009",@"2008",@"2007",@"2006",@"1995",@"1976", nil];
         _stillSegmentControl.selectedSegmentIndex = 0;
         _stillSegmentControl.enabled = NO;
         [userDefaults setInteger:0 forKey:Still];
@@ -755,7 +757,7 @@ static NSString* Serial = @"serial";
     }
     if (_rowSerial == 73) {
         self.dataNominal = [NSArray arrayWithObjects:@"Все", nil];
-        self.dataYear = [NSArray arrayWithObjects:@"Все",@"2025",@"2024",@"2023",@"2022",@"2021", nil];
+        self.dataYear = [NSArray arrayWithObjects:@"Все",@"2026",@"2025",@"2024",@"2023",@"2022",@"2021", nil];
         _stillSegmentControl.selectedSegmentIndex = 0;
         _stillSegmentControl.enabled = NO;
         [userDefaults setInteger:0 forKey:Still];
@@ -827,7 +829,7 @@ static NSString* Serial = @"serial";
     }
     if (_rowSerial == 82) {
         self.dataNominal = [NSArray arrayWithObjects:@"Все",@"1 рубль",@"2 рубля",@"10 рублей",@"50 рублей", nil];
-        self.dataYear = [NSArray arrayWithObjects:@"Все",@"2024",@"2019",@"2016",@"2014",@"2012",@"2010",@"2008",@"2007",@"2006",@"2005",@"2004",
+        self.dataYear = [NSArray arrayWithObjects:@"Все",@"2026",@"2024",@"2022",@"2019",@"2016",@"2014",@"2012",@"2010",@"2008",@"2007",@"2006",@"2005",@"2004",
                          @"2003",@"2002",@"2001",@"2000",@"1999",@"1998",@"1997",@"1996",@"1995",@"1994",@"1993",@"1992", nil];
         _stillSegmentControl.enabled = YES;
     }
@@ -849,7 +851,7 @@ static NSString* Serial = @"serial";
     }
     if (_rowSerial == 85) {
         self.dataNominal = [NSArray arrayWithObjects:@"3 рубля", nil];
-        self.dataYear = [NSArray arrayWithObjects:@"Все",@"2022",@"2020",@"2019",@"2017", nil];
+        self.dataYear = [NSArray arrayWithObjects:@"Все",@"2026",@"2024",@"2022",@"2020",@"2019",@"2017", nil];
         _stillSegmentControl.enabled = YES;
     }
     if (_rowSerial == 86) {
@@ -919,7 +921,7 @@ static NSString* Serial = @"serial";
     }
     if (_rowSerial == 94) {
         self.dataNominal = [NSArray arrayWithObjects:@"Все",@"3 рубля",@"25 рублей", nil];
-        self.dataYear = [NSArray arrayWithObjects:@"Все",@"2025",@"2024",@"2023",@"2022",@"2021",@"2020",@"2019",@"2018",@"2017",@"2016",@"2015",@"2014",@"2013",@"2012",@"2011",@"2010",@"2009",@"2008",@"2007",@"2006",@"2005",@"2004",@"2003",@"2002",@"2000",@"1999",@"1998",@"1997",
+        self.dataYear = [NSArray arrayWithObjects:@"Все",@"2026",@"2025",@"2024",@"2023",@"2022",@"2021",@"2020",@"2019",@"2018",@"2017",@"2016",@"2015",@"2014",@"2013",@"2012",@"2011",@"2010",@"2009",@"2008",@"2007",@"2006",@"2005",@"2004",@"2003",@"2002",@"2000",@"1999",@"1998",@"1997",
                          @"1996",@"1995",@"1994",@"1993", nil];
         _stillSegmentControl.selectedSegmentIndex = 0;
         _stillSegmentControl.enabled = NO;;
@@ -968,7 +970,7 @@ static NSString* Serial = @"serial";
     }
     if (_rowSerial == 100) {
         self.dataNominal = [NSArray arrayWithObjects:@"10 рублей", nil];
-        self.dataYear = [NSArray arrayWithObjects:@"Все",@"2025",@"2024",@"2023",@"2022",@"2021",@"2019",@"2018",@"2016",@"2014",@"2013",@"2011",@"2010",@"2009",@"2008",@"2007",@"2006",@"2005", nil];
+        self.dataYear = [NSArray arrayWithObjects:@"Все",@"2026",@"2025",@"2024",@"2023",@"2022",@"2021",@"2019",@"2018",@"2016",@"2014",@"2013",@"2011",@"2010",@"2009",@"2008",@"2007",@"2006",@"2005", nil];
         _stillSegmentControl.selectedSegmentIndex = 0;
         _stillSegmentControl.enabled = NO;
         [userDefaults setInteger:0 forKey:Still];
@@ -976,12 +978,12 @@ static NSString* Serial = @"serial";
     }
     if (_rowSerial == 101) {
         self.dataNominal = [NSArray arrayWithObjects:@"Все",@"3 рубля",@"25 рублей", nil];
-        self.dataYear = [NSArray arrayWithObjects:@"Все",@"2024",@"2023",@"2022",@"2021",@"2020",@"2019",@"2018",@"2017", nil];
+        self.dataYear = [NSArray arrayWithObjects:@"Все",@"2026",@"2025",@"2024",@"2023",@"2022",@"2021",@"2020",@"2019",@"2018",@"2017", nil];
         _stillSegmentControl.enabled = YES;
     }
     if (_rowSerial == 102) {
         self.dataNominal = [NSArray arrayWithObjects:@"Все",@"1 рубль",@"3 рубля",@"25 рублей", nil];
-        self.dataYear = [NSArray arrayWithObjects:@"2025",@"2024",@"2023", nil];
+        self.dataYear = [NSArray arrayWithObjects:@"2026",@"2025",@"2024",@"2023", nil];
         _stillSegmentControl.enabled = YES;
     }
     if (_rowSerial == 103) {
@@ -1140,7 +1142,7 @@ static NSString* Serial = @"serial";
         [userDefaults setInteger:0 forKey:Still];
         [self updateStillSegment];
     }
-        [nominalPickerView reloadAllComponents];
+    [nominalPickerView reloadAllComponents];
 }
 
 #pragma mark - Actions
@@ -1217,6 +1219,17 @@ static NSString* Serial = @"serial";
     }
 }
 
+- (IBAction)shopView:(id)sender {
+    NSUserDefaults* userDefaults = [NSUserDefaults standardUserDefaults];
+    if (self.shopView.isOn) {
+        [userDefaults setInteger:1 forKey:Shop];
+        [[NSNotificationCenter defaultCenter] postNotificationName:Shop object:nil];
+    } else {
+        [userDefaults setInteger:0 forKey:Shop];
+        [[NSNotificationCenter defaultCenter] postNotificationName:Shop object:nil];
+    }
+}
+
 - (IBAction)cancel:(id)sender {
     [_stillSegmentControl setWidth:95.0f forSegmentAtIndex:1];
     _boarderView.hidden = YES;
@@ -1231,6 +1244,7 @@ static NSString* Serial = @"serial";
     [userDefaults setInteger:0 forKey:Nominal];
     [userDefaults setInteger:0 forKey:Year];
     [userDefaults setInteger:0 forKey:Serial];
+    [userDefaults setInteger:0 forKey:Shop];
     [userDefaults synchronize];
     
     [self loadSettings];
@@ -1238,6 +1252,9 @@ static NSString* Serial = @"serial";
     [nominalPickerView selectRow:[userDefaults integerForKey:Year] inComponent:0 animated:NO];
     [serialPickerView selectRow:[userDefaults integerForKey:Serial] inComponent:0 animated:NO];
     [[NSNotificationCenter defaultCenter] postNotificationName:Serial object:nil];
+
+    [_shopView setOn:NO animated:YES];
+    
 }
 
 - (IBAction)online:(id)sender {

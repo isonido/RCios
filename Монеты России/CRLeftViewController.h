@@ -22,6 +22,7 @@
 @property (nonatomic) NSInteger rowSerial;
 @property (retain, nonatomic) IBOutlet UISegmentedControl *dvorSegmentControl;
 @property (strong, nonatomic) IBOutlet UISegmentedControl *stillSegmentControl;
+@property (strong, nonatomic) IBOutlet UISwitch *shopView;
 
 @property (strong, nonatomic) IBOutlet UIButton *cancel;
 @property (weak, nonatomic) IBOutlet UIView *viewCancel;
@@ -32,5 +33,6 @@
 - (IBAction)stillSegmentControl:(id)sender;
 - (IBAction)cancel:(id)sender;
 - (IBAction)online:(id)sender;
+- (IBAction)shopView:(id)sender;
 
 @end

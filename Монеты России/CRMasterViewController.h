@@ -91,6 +91,7 @@
 @property (nonatomic) NSInteger nom;
 @property (nonatomic) NSInteger year;
 @property (nonatomic) NSInteger still;
+@property (nonatomic) NSInteger shop;
 @property (nonatomic) NSInteger dropdown;
 @property (nonatomic) NSNumber* pcs;
 @property (nonatomic) NSNumber* pcs2;

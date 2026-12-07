@@ -35,6 +35,7 @@ static NSString* Diccoins2 = @"diccoins2";
 static NSString* Diccoins3 = @"diccoins3";
 static NSString* UpdateIpad = @"update";
 static NSString* Arrow = @"arrow";
+static NSString* Shop = @"shop";
 
 NSURLConnection *connection1;
 NSURLConnection *connection2;
@@ -87,6 +88,7 @@ NSXMLParser *rssParser3;
     _dataUser = [[[NSUserDefaults standardUserDefaults] arrayForKey:Diccoins] mutableCopy];
     _dataZakaz = [[[NSUserDefaults standardUserDefaults] arrayForKey:Diccoins3] mutableCopy];
     _arrow = [userDefaults integerForKey:Arrow];
+    //_shop = [userDefaults integerForKey:Shop];
     [userDefaults synchronize];
     
     NSDictionary *barButtonAppearanceDict = @{NSFontAttributeName : [UIFont fontWithName:@"HelveticaNeue" size:14.0]};
@@ -129,6 +131,7 @@ NSXMLParser *rssParser3;
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(loadSettings) name:Serial object:nil];
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(loadSettings) name:Diccoins object:nil];
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(loadSettings) name:Diccoins3 object:nil];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(loadSettings) name:Shop object:nil];
     
     arrayData = [[NSArray alloc] initWithArray:[NSArray arrayWithObjects:@"Каталог",@"Моя коллекция",@"Статистика",@"Магазин",@"Перейти на сайт",@"Контакты",nil]];
     arrayInvest = [[NSArray alloc] initWithArray:[NSArray arrayWithObjects:@"5216-0060",@"5216-0060-1",@"5216-0060-2",@"5216-0060-4",@"5111-0178",
@@ -177,8 +180,6 @@ NSXMLParser *rssParser3;
     button.imageEdgeInsets = UIEdgeInsetsMake(0, 0, 0, 10);
     
     self.detailViewController = (CRDetailViewController *)[[self.splitViewController.viewControllers lastObject] topViewController];
-    //[self dataChange];
-    //[self firstLoad];
     
     [[UIApplication sharedApplication] setNetworkActivityIndicatorVisible:YES];
     NSURL *url = [NSURL URLWithString:@"https://www.ricgold.com/_xml"];
@@ -599,7 +600,14 @@ didStartElement:(NSString *)elementName
     _rowSerial = [userDefaults integerForKey:Serial];
     _dataUser = [[[NSUserDefaults standardUserDefaults] arrayForKey:Diccoins] mutableCopy];
     _dataZakaz = [[[NSUserDefaults standardUserDefaults] arrayForKey:Diccoins3] mutableCopy];
+    _shop = [userDefaults integerForKey:Shop];
     [userDefaults synchronize];
+    
+    if (_shop == 1) {
+        _dropdown = 3;
+    } else {
+        _dropdown = 0;
+    }
     
     [self dataChange];
     [self.tableView reloadData];
@@ -630,9 +638,12 @@ didStartElement:(NSString *)elementName
                   @"1 950 000",@"2 000 000",@"2 300 000",@"5 000 000",@"6 565 000",@"9 300 000",@"9 750 000",@"10 000 000",@"19 750 000",@"20 000 000",
                   @"50 000 000",@"65 000 000",@"100 000 000",nil];
     
+    //NSUserDefaults* userDefaults = [NSUserDefaults standardUserDefaults];
+    //_shop = [userDefaults integerForKey:Shop];
+    
     if (_rowSerial == 0) {
         _data = [CRData fetchData];
-        _alphabet = [[NSArray alloc]initWithObjects:@"2025",@"2024",@"2023",@"2022",@"2021",@"2020",@"2019",@"2018",@"2017",@"2016",@"2015",@"2014",@"2013",@"2012",@"2011",@"2010",@"2009",@"2008",@"2007",
+        _alphabet = [[NSArray alloc]initWithObjects:@"2026",@"2025",@"2024",@"2023",@"2022",@"2021",@"2020",@"2019",@"2018",@"2017",@"2016",@"2015",@"2014",@"2013",@"2012",@"2011",@"2010",@"2009",@"2008",@"2007",
                      @"2006",@"2005",@"2004",@"2003",@"2002",@"2001",@"2000",@"1999",
                      @"1998",@"1997",@"1996",@"1995",@"1994",@"1993",@"1992",@"1976",nil];
         
@@ -1079,7 +1090,7 @@ didStartElement:(NSString *)elementName
         NSPredicate* serial = [NSPredicate predicateWithFormat:@"serial == 'Вооруженные Силы РФ'"];
         NSArray *serialResult = [[CRData fetchData] filteredArrayUsingPredicate:serial];
         _data = serialResult;
-        _alphabet = [[NSArray alloc]initWithObjects:@"2024",@"2021",@"2019",@"2017",@"2015",@"2011",@"2010",@"2009",@"2007",@"2006",@"2005",nil];
+        _alphabet = [[NSArray alloc]initWithObjects:@"2026",@"2024",@"2021",@"2019",@"2017",@"2015",@"2011",@"2010",@"2009",@"2007",@"2006",@"2005",nil];
         _titleSeries.text = @"Вооруженные Силы РФ";
         _data2 = _data;
     }
@@ -1087,7 +1098,7 @@ didStartElement:(NSString *)elementName
         NSPredicate* serial = [NSPredicate predicateWithFormat:@"serial == 'Выдающиеся личности России'"];
         NSArray *serialResult = [[CRData fetchData] filteredArrayUsingPredicate:serial];
         _data = serialResult;
-        _alphabet = [[NSArray alloc]initWithObjects:@"2025",@"2024",@"2023",@"2022",@"2021",@"2020",@"2019",@"2018",@"2017",@"2016",@"2015",@"2014",@"2013",@"2012",@"2011",@"2010",@"2009",
+        _alphabet = [[NSArray alloc]initWithObjects:@"2026",@"2025",@"2024",@"2023",@"2022",@"2021",@"2020",@"2019",@"2018",@"2017",@"2016",@"2015",@"2014",@"2013",@"2012",@"2011",@"2010",@"2009",
                      @"2008",@"2007",@"2006",@"2005",@"2004",@"2003",@"2002",@"2001",@"2000",@"1999",@"1998",
                      @"1997",@"1996",@"1995",@"1994",@"1993",nil];
         _betabet = [[NSArray alloc]initWithObjects:@"1 рубль",@"2 рубля", nil];
@@ -1116,7 +1127,7 @@ didStartElement:(NSString *)elementName
         NSPredicate* serial = [NSPredicate predicateWithFormat:@"serial == 'Герои ВОВ 1941–1945 гг.'"];
         NSArray *serialResult = [[CRData fetchData] filteredArrayUsingPredicate:serial];
         _data = serialResult;
-        _alphabet = [[NSArray alloc]initWithObjects:@"2025",@"2022",nil];
+        _alphabet = [[NSArray alloc]initWithObjects:@"2026",@"2025",@"2022",nil];
         _titleSeries.text = @"Герои ВОВ 1941–1945 гг.";
         _data2 = _data;
     }
@@ -1124,7 +1135,7 @@ didStartElement:(NSString *)elementName
         NSPredicate* serial = [NSPredicate predicateWithFormat:@"serial == 'Города'"];
         NSArray *serialResult = [[CRData fetchData] filteredArrayUsingPredicate:serial];
         _data = serialResult;
-        _alphabet = [[NSArray alloc]initWithObjects:@"2025",@"2024",@"2023",@"2022",@"2021",nil];
+        _alphabet = [[NSArray alloc]initWithObjects:@"2026",@"2025",@"2024",@"2023",@"2022",@"2021",nil];
         _betabet = [[NSArray alloc]initWithObjects:@"3 рубля",@"50 рублей",@"100 рублей", nil];
         _titleSeries.text = @"Города";
         _data2 = _data;
@@ -1149,7 +1160,7 @@ didStartElement:(NSString *)elementName
         NSPredicate* serial = [NSPredicate predicateWithFormat:@"serial == 'Города трудовой доблести'"];
         NSArray *serialResult = [[CRData fetchData] filteredArrayUsingPredicate:serial];
         _data = serialResult;
-        _alphabet = [[NSArray alloc]initWithObjects:@"2025",@"2024",@"2023",@"2022",@"2021",nil];
+        _alphabet = [[NSArray alloc]initWithObjects:@"2026",@"2025",@"2024",@"2023",@"2022",@"2021",nil];
         _titleSeries.text = @"Города трудовой доблести";
         _data2 = _data;
     }
@@ -1226,7 +1237,7 @@ didStartElement:(NSString *)elementName
         NSPredicate* serial = [NSPredicate predicateWithFormat:@"serial == 'Инвестиционная монета'"];
         NSArray *serialResult = [[CRData fetchData] filteredArrayUsingPredicate:serial];
         _data = serialResult;
-        _alphabet = [[NSArray alloc]initWithObjects:@"2025",@"2024",@"2023",@"2022",@"2021",@"2020",@"2019",@"2018",@"2017",@"2016",@"2015",@"2014",@"2013",@"2010",@"2009",@"2008",@"2007",@"2006",@"1995",@"1976",nil];
+        _alphabet = [[NSArray alloc]initWithObjects:@"2026",@"2025",@"2024",@"2023",@"2022",@"2021",@"2020",@"2019",@"2018",@"2017",@"2016",@"2015",@"2014",@"2013",@"2010",@"2009",@"2008",@"2007",@"2006",@"1995",@"1976",nil];
         _betabet = [[NSArray alloc]initWithObjects:@"3 рубля",@"10 рублей",@"25 рублей",@"50 рублей",@"100 рублей",@"200 рублей", nil];
         _titleSeries.text = @"Инвестиционная монета";
         _data2 = _data;
@@ -1243,7 +1254,7 @@ didStartElement:(NSString *)elementName
         NSPredicate* serial = [NSPredicate predicateWithFormat:@"serial == 'Исторические события'"];
         NSArray *serialResult = [[CRData fetchData] filteredArrayUsingPredicate:serial];
         _data = serialResult;
-        _alphabet = [[NSArray alloc]initWithObjects:@"2025",@"2024",@"2023",@"2022",@"2021",nil];
+        _alphabet = [[NSArray alloc]initWithObjects:@"2026",@"2025",@"2024",@"2023",@"2022",@"2021",nil];
         _titleSeries.text = @"Исторические события";
         _data2 = _data;
     }
@@ -1316,7 +1327,7 @@ didStartElement:(NSString *)elementName
         NSPredicate* serial = [NSPredicate predicateWithFormat:@"serial == 'Красная книга'"];
         NSArray *serialResult = [[CRData fetchData] filteredArrayUsingPredicate:serial];
         _data = serialResult;
-        _alphabet = [[NSArray alloc]initWithObjects:@"2024",@"2019",@"2016",@"2014",@"2012",@"2010",@"2008",@"2007",@"2006",@"2005",@"2004",
+        _alphabet = [[NSArray alloc]initWithObjects:@"2026",@"2024",@"2022",@"2019",@"2016",@"2014",@"2012",@"2010",@"2008",@"2007",@"2006",@"2005",@"2004",
                      @"2003",@"2002",@"2001",@"2000",@"1999",@"1998",@"1997",@"1996",@"1995",@"1994",@"1993",@"1992",nil];
         _betabet = [[NSArray alloc]initWithObjects:@"1 рубль",@"2 рубля",@"10 рублей",@"50 рублей", nil];
         _titleSeries.text = @"Красная книга";
@@ -1342,7 +1353,7 @@ didStartElement:(NSString *)elementName
         NSPredicate* serial = [NSPredicate predicateWithFormat:@"serial == 'Легенды и сказки народов России'"];
         NSArray *serialResult = [[CRData fetchData] filteredArrayUsingPredicate:serial];
         _data = serialResult;
-        _alphabet = [[NSArray alloc]initWithObjects:@"2022",@"2020",@"2019",@"2017",nil];
+        _alphabet = [[NSArray alloc]initWithObjects:@"2026",@"2024",@"2022",@"2020",@"2019",@"2017",nil];
         _titleSeries.text = @"Легенды и сказки народов России";
         _data2 = _data;
     }
@@ -1414,7 +1425,7 @@ didStartElement:(NSString *)elementName
         NSPredicate* serial = [NSPredicate predicateWithFormat:@"serial == 'Памятники архитектуры России'"];
         NSArray *serialResult = [[CRData fetchData] filteredArrayUsingPredicate:serial];
         _data = serialResult;
-        _alphabet = [[NSArray alloc]initWithObjects:@"2025",@"2024",@"2023",@"2022",@"2021",@"2020",@"2019",@"2018",@"2017",@"2016",@"2015",@"2014",@"2013",@"2012",@"2011",@"2010",@"2009",@"2008",@"2007",@"2006",@"2005",@"2004",@"2003",@"2002",@"2000",@"1999",@"1998",@"1997",
+        _alphabet = [[NSArray alloc]initWithObjects:@"2026",@"2025",@"2024",@"2023",@"2022",@"2021",@"2020",@"2019",@"2018",@"2017",@"2016",@"2015",@"2014",@"2013",@"2012",@"2011",@"2010",@"2009",@"2008",@"2007",@"2006",@"2005",@"2004",@"2003",@"2002",@"2000",@"1999",@"1998",@"1997",
                      @"1996",@"1995",@"1994",@"1993",nil];
         _betabet = [[NSArray alloc]initWithObjects:@"3 рубля",@"25 рублей", nil];
         _titleSeries.text = @"Памятники архитектуры России";
@@ -1464,7 +1475,7 @@ didStartElement:(NSString *)elementName
         NSPredicate* serial = [NSPredicate predicateWithFormat:@"serial == 'Российская Федерация'"];
         NSArray *serialResult = [[CRData fetchData] filteredArrayUsingPredicate:serial];
         _data = serialResult;
-        _alphabet = [[NSArray alloc]initWithObjects:@"2025",@"2024",@"2023",@"2022",@"2021",@"2019",@"2018",@"2016",@"2014",@"2013",@"2011",@"2010",@"2009",@"2008",@"2007",@"2006",@"2005",nil];
+        _alphabet = [[NSArray alloc]initWithObjects:@"2026",@"2025",@"2024",@"2023",@"2022",@"2021",@"2019",@"2018",@"2016",@"2014",@"2013",@"2011",@"2010",@"2009",@"2008",@"2007",@"2006",@"2005",nil];
         _titleSeries.text = @"Российская Федерация";
         _data2 = _data;
     }
@@ -1472,7 +1483,7 @@ didStartElement:(NSString *)elementName
         NSPredicate* serial = [NSPredicate predicateWithFormat:@"serial == 'Российская (советская) мультипликация'"];
         NSArray *serialResult = [[CRData fetchData] filteredArrayUsingPredicate:serial];
         _data = serialResult;
-        _alphabet = [[NSArray alloc]initWithObjects:@"2024",@"2023",@"2022",@"2021",@"2020",@"2019",@"2018",@"2017",nil];
+        _alphabet = [[NSArray alloc]initWithObjects:@"2026",@"2025",@"2024",@"2023",@"2022",@"2021",@"2020",@"2019",@"2018",@"2017",nil];
         _betabet = [[NSArray alloc]initWithObjects:@"3 рубля",@"25 рублей", nil];
         _titleSeries.text = @"Российская (советская) мультипликация";
         _data2 = _data;
@@ -1481,7 +1492,7 @@ didStartElement:(NSString *)elementName
         NSPredicate* serial = [NSPredicate predicateWithFormat:@"serial == 'Российский спорт'"];
         NSArray *serialResult = [[CRData fetchData] filteredArrayUsingPredicate:serial];
         _data = serialResult;
-        _alphabet = [[NSArray alloc]initWithObjects:@"2025",@"2024",@"2023",nil];
+        _alphabet = [[NSArray alloc]initWithObjects:@"2026",@"2025",@"2024",@"2023",nil];
         _betabet = [[NSArray alloc]initWithObjects:@"1 рубль",@"3 рубля",@"25 рублей", nil];
         _titleSeries.text = @"Российский спорт";
         _data2 = _data;
@@ -1745,6 +1756,7 @@ didStartElement:(NSString *)elementName
     }
 
     if (_dropdown == 0) {
+
         if (_kat == 0) {
             _dataSource = [[NSMutableArray alloc]initWithCapacity:[_alphabet count]];
             for(int i = 0; i<[_alphabet count]; i ++) {
@@ -1962,6 +1974,7 @@ didStartElement:(NSString *)elementName
             }
         }
     } else if (_dropdown == 3) {
+
         NSPredicate* coin = [NSPredicate predicateWithFormat:@"id IN %@", news2];
         NSArray *coinres = [_data filteredArrayUsingPredicate:coin];
         _data = coinres;
@@ -2230,7 +2243,6 @@ didStartElement:(NSString *)elementName
     self.sideBarButtom.enabled = YES;
     if (returnIndex == 0) {
         _dropdown = 0;
-        //dropDownView.;
         [self loadSettings];
     }
     if (returnIndex == 1) {

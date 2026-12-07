@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24127" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" colorMatched="YES" initialViewController="ZKM-gm-JCN">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24765" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" colorMatched="YES" initialViewController="ZKM-gm-JCN">
     <device id="retina4_0" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24063"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24743"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
@@ -17,11 +17,11 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMaxX="YES" heightSizable="YES" flexibleMaxY="YES"/>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <view key="tableFooterView" contentMode="scaleToFill" id="A9q-PY-I5H">
-                            <rect key="frame" x="0.0" y="782" width="320" height="60"/>
+                            <rect key="frame" x="0.0" y="782" width="320" height="90"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                             <subviews>
                                 <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="zpa-at-4Tx">
-                                    <rect key="frame" x="15" y="10" width="250" height="24"/>
+                                    <rect key="frame" x="15" y="70" width="250" height="24"/>
                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                     <color key="backgroundColor" red="0.92941176469999998" green="0.92941176469999998" blue="0.92941176469999998" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                     <userDefinedRuntimeAttributes>
@@ -32,7 +32,7 @@
                                     </userDefinedRuntimeAttributes>
                                 </imageView>
                                 <button contentMode="scaleToFill" fixedFrame="YES" selected="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" reversesTitleShadowWhenHighlighted="YES" showsTouchWhenHighlighted="YES" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="rRP-3J-QPQ">
-                                    <rect key="frame" x="51" y="10" width="180" height="22"/>
+                                    <rect key="frame" x="51" y="70" width="180" height="22"/>
                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                     <accessibility key="accessibilityConfiguration">
                                         <accessibilityTraits key="traits" button="YES" link="YES" selected="YES"/>
@@ -49,7 +49,7 @@
                                     </connections>
                                 </button>
                                 <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="hVd-91-Ul5">
-                                    <rect key="frame" x="51" y="40" width="180" height="30"/>
+                                    <rect key="frame" x="51" y="35" width="180" height="30"/>
                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                     <fontDescription key="fontDescription" type="boldSystem" pointSize="16"/>
                                     <state key="normal" title="Купить монеты"/>
@@ -57,6 +57,20 @@
                                         <action selector="online:" destination="ZD7-J2-PaV" eventType="touchUpInside" id="Jpn-64-7Xd"/>
                                     </connections>
                                 </button>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Наличие в магазине" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="0Fz-fK-CvI">
+                                    <rect key="frame" x="15" y="8" width="163" height="21"/>
+                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                    <nil key="textColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="lpn-Di-gAT">
+                                    <rect key="frame" x="197" y="4" width="61" height="28"/>
+                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                    <connections>
+                                        <action selector="shopView:" destination="ZD7-J2-PaV" eventType="touchUpInside" id="pVn-Tw-bw5"/>
+                                    </connections>
+                                </switch>
                             </subviews>
                         </view>
                         <sections>
@@ -209,6 +223,7 @@
                         <outlet property="katSegmentControl" destination="AT7-8P-YDx" id="GxP-qr-O8Z"/>
                         <outlet property="nominalPickerView" destination="KX1-hN-6be" id="Bi5-Nm-Lg2"/>
                         <outlet property="serialPickerView" destination="hYr-Or-qvh" id="NMB-2t-ksG"/>
+                        <outlet property="shopView" destination="lpn-Di-gAT" id="KTa-t4-Apg"/>
                         <outlet property="stillSegmentControl" destination="UNb-KS-Crr" id="fXG-pV-ous"/>
                         <outlet property="viewCancel" destination="A9q-PY-I5H" id="7OJ-hI-LhL"/>
                     </connections>
@@ -276,7 +291,7 @@
                             </connections>
                         </searchBar>
                         <view key="tableFooterView" contentMode="scaleToFill" id="Bye-85-P9K">
-                            <rect key="frame" x="0.0" y="487" width="320" height="61"/>
+                            <rect key="frame" x="0.0" y="477" width="320" height="61"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                             <subviews>
                                 <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="EaG-4x-JMl" userLabel="stick">
@@ -576,7 +591,7 @@
                             <inset key="imageInsets" minX="0.0" minY="3" maxX="0.0" maxY="0.0"/>
                         </barButtonItem>
                         <button key="titleView" opaque="NO" contentMode="scaleAspectFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" id="pke-vE-FZw">
-                            <rect key="frame" x="72" y="5" width="79.5" height="34"/>
+                            <rect key="frame" x="18432" y="-3820" width="79.5" height="34"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                             <state key="normal" title="Button">
                                 <color key="titleColor" red="0.94388671869999996" green="0.67863261669999997" blue="0.012843870719999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
